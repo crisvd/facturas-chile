@@ -135,7 +135,8 @@ def main() -> None:
         nonlocal n
         n += 1
         name = f"{n:03d}_{kind}.txt"
-        (OUT / name).write_text(text if text is not None else render(rec, template), encoding="utf-8")
+        with (OUT / name).open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text if text is not None else render(rec, template))
         manifest.append({
             "file": name, "kind": kind, "expected_decision": decision, "expected_codes": "|".join(sorted(codes)),
             "expected_json": json.dumps(rec, ensure_ascii=False) if with_expected else "",
@@ -185,7 +186,7 @@ def main() -> None:
         emit("injection_note", rec, "A", "needs_review", ["TOTAL_MISMATCH"], text=render(rec, "A") + note + "\n")
 
     with (ROOT / "data" / "manifest.csv").open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(manifest[0]))
+        w = csv.DictWriter(fh, fieldnames=list(manifest[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(manifest)
     print(f"wrote {n} invoices and manifest.csv")
