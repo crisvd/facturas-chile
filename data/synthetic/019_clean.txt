@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 85785
+R.U.T.: 79.375.971-1
+Razón social: Distribuidora Araucanía SpA
+Fecha Emisión: 16-05-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 2.295.000
+IVA (19%) $ 436.050
+Total $ 2.731.050

@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 20468
+R.U.T.: 78.181.167-K
+Razón social: Logística Maipo SpA
+Fecha Emisión: 10-11-2024
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 1.649.000
+IVA (19%) $ 313.310
+Total $ 1.962.310

@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 81504
+R.U.T.: 77.204.772-K
+Razón social: Comercial Pehuén SpA
+Fecha Emisión: 04-01-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 60.000
+IVA (19%) $ 11.400
+Total $ 71.400

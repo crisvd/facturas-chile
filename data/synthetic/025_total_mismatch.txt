@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 60365
+R.U.T.: 79.533.448-3
+Razón social: Consultores Biobío Ltda
+Fecha Emisión: 14-02-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 1.110.000
+IVA (19%) $ 210.900
+Total $ 1.321.900

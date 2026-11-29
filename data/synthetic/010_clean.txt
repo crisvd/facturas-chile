@@ -1,0 +1,8 @@
+FACTURA NO AFECTA O EXENTA ELECTRONICA N° 49345
+R.U.T.: 77.770.908-9
+Razón social: Comercial Pehuén SpA
+Fecha Emisión: 15-03-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Monto Exento $ 2.961.000
+Total $ 2.961.000

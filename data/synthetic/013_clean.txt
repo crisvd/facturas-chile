@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 56045
+R.U.T.: 78.151.465-9
+Razón social: Mantención Industrial Rapa SpA
+Fecha Emisión: 16-05-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 1.109.000
+IVA (19%) $ 210.710
+Total $ 1.319.710

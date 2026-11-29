@@ -1,0 +1,8 @@
+FACTURA NO AFECTA O EXENTA ELECTRONICA N° 2505
+R.U.T.: 78.849.563-3
+Razón social: Ingeniería Atacama SA
+Fecha Emisión: 16-06-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Monto Exento $ 1.891.000
+Total $ 1.891.000

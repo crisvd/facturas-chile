@@ -1,0 +1,8 @@
+FACTURA NO AFECTA O EXENTA ELECTRONICA N° 27546
+R.U.T.: 76.038.910-2
+Razón social: Servicios Andes Ltda
+Fecha Emisión: 09-03-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Monto Exento $ 1.823.000
+Total $ 1.823.000

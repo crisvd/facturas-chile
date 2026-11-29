@@ -1,0 +1,10 @@
+[project]
+name = "facturas-chile"
+version = "0.1.0"
+description = "AI-assisted invoice processing for Chile: LLM extracts, code validates, humans decide on doubt"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+
+[tool.setuptools]
+packages = ["facturas"]

@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 98775
+R.U.T.: 79.032.951-1
+Razón social: Ingeniería Atacama SA
+Fecha Emisión: 03-05-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 1.591.000
+IVA (19%) $ 302.290
+Total $ 1.893.290

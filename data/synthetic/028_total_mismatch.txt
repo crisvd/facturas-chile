@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 27056
+R.U.T.: 78.604.975-K
+Razón social: Servicios Andes Ltda
+Fecha Emisión: 04-02-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 2.549.000
+IVA (19%) $ 484.310
+Total $ 3.028.310

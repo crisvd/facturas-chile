@@ -1,0 +1,7 @@
+Folio: 35926  -  FACTURA ELECTRÓNICA
+Emisor: Logística Maipo SpA | RUT: 76.405.432-6
+Emitida el 12 de abril de 2026
+Cliente: Acme Chile SpA | RUT: 76.123.456-0
+Monto Neto: 2.706.000
+I.V.A. 19%: 514.140
+Monto Total: 3.320.140

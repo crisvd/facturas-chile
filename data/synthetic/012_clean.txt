@@ -1,0 +1,4 @@
+FACT. ELEC. 67369 | Mantención Industrial Rapa SpA | RUT 77.669.955-1
+EMISION 2026-05-16 | CLIENTE RUT 76.123.456-0
+EMISOR: Mantención Industrial Rapa SpA
+NETO: 1.792.000  IVA: 340.480  TOTAL: 2.132.480

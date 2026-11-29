@@ -1,0 +1,7 @@
+Folio: 42083  -  FACTURA ELECTRÓNICA
+Emisor: Consultores Biobío Ltda | RUT: 78.408.719-0
+Emitida el 19 de junio de 2026
+Cliente: Acme Chile SpA | RUT: 76.123.456-0
+Monto Neto: 1.000.000
+I.V.A. 19%: 160.000
+Monto Total: 1.160.000

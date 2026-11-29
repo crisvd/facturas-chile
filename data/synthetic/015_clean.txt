@@ -1,0 +1,8 @@
+FACTURA NO AFECTA O EXENTA ELECTRONICA N° 69579
+R.U.T.: 79.008.605-8
+Razón social: Software Patagonia SpA
+Fecha Emisión: 04-06-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Monto Exento $ 2.936.000
+Total $ 2.936.000

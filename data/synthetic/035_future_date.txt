@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 21987
+R.U.T.: 79.921.908-5
+Razón social: Tecnologías del Sur SA
+Fecha Emisión: 15-09-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 2.788.000
+IVA (19%) $ 529.720
+Total $ 3.317.720

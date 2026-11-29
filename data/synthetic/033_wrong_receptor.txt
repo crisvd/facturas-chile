@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 95433
+R.U.T.: 76.935.026-8
+Razón social: Consultores Biobío Ltda
+Fecha Emisión: 18-02-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 78.465.976-3
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 2.875.000
+IVA (19%) $ 546.250
+Total $ 3.421.250

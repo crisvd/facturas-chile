@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 86936
+R.U.T.: 79.370.320-2
+Razón social: Mantención Industrial Rapa SpA
+Fecha Emisión: 15-05-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 663.000
+IVA (19%) $ 125.970
+Total $ 788.970

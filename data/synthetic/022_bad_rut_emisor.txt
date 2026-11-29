@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 48177
+R.U.T.: 78.905.175-1
+Razón social: Consultores Biobío Ltda
+Fecha Emisión: 09-02-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 2.055.000
+IVA (19%) $ 390.450
+Total $ 2.445.450

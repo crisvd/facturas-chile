@@ -1,0 +1,7 @@
+Folio: 76434  -  FACTURA ELECTRÓNICA
+Emisor: Servicios Andes Ltda | RUT: 79.431.495-0
+Emitida el 5 de febrero de 2026
+Cliente: Acme Chile SpA | RUT: 76.123.456-0
+Monto Neto: 153.000
+I.V.A. 19%: 29.070
+Monto Total: 182.070

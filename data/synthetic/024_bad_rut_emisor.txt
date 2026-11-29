@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 42504
+R.U.T.: 77.838.996-1
+Razón social: Mantención Industrial Rapa SpA
+Fecha Emisión: 04-04-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 1.238.000
+IVA (19%) $ 235.220
+Total $ 1.473.220

@@ -1,0 +1,9 @@
+FACTURA ELECTRONICA N° 67897
+R.U.T.: 78.863.847-7
+Razón social: Papelería Cordillera Ltda
+Fecha Emisión: 11-04-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 154.000
+IVA (19%) $ 29.260

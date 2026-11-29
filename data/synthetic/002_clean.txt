@@ -1,0 +1,7 @@
+Folio: 79778  -  FACTURA ELECTRÓNICA
+Emisor: Software Patagonia SpA | RUT: 77.764.186-7
+Emitida el 18 de mayo de 2026
+Cliente: Acme Chile SpA | RUT: 76.123.456-0
+Monto Neto: 964.000
+I.V.A. 19%: 183.160
+Monto Total: 1.147.160

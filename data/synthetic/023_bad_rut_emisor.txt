@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 68012
+R.U.T.: 78.339.742-1
+Razón social: Servicios Andes Ltda
+Fecha Emisión: 14-04-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 1.961.000
+IVA (19%) $ 372.590
+Total $ 2.333.590

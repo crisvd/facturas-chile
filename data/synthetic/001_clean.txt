@@ -1,0 +1,10 @@
+FACTURA ELECTRONICA N° 42875
+R.U.T.: 78.714.545-0
+Razón social: Comercial Pehuén SpA
+Fecha Emisión: 17-05-2026
+Señor(es): Acme Chile SpA
+R.U.T.: 76.123.456-0
+Detalle: Servicios profesionales mes en curso
+Monto Neto $ 537.000
+IVA (19%) $ 102.030
+Total $ 639.030
