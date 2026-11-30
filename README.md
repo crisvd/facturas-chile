@@ -97,6 +97,7 @@ python -m facturas.evals     # exits 1 when a threshold is missed
 | Architecture | [Hybrid architecture & why never LLM math](docs/architecture.md) |
 | FinOps | [Cost per 1,000 invoices vs. manual](docs/finops-costs.md) |
 | Governance | [Risk matrix](docs/risk-matrix.md) |
+| Operations | [Configuration guide](docs/CONFIGURATION.md) (every variable, rule and demo value) · [What companies ask](docs/enterprise-qa.md) |
 
 ## Limitations
 
