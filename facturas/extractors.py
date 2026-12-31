@@ -28,59 +28,78 @@ class Extractor(Protocol):
 
 
 # ---------------------------------------------------------------- regex extractor
-_NUM = r"\$?\s*([\d.]+)"
+# An amount or folio: 42875 or 42.875. Rejected when more digits follow ("1.190,50"), so a number is never cut short.
+_NUM = r"(\d{1,3}(?:\.\d{3})+|\d+)(?![.,]?\d)"
+_DATE = r"(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}|\d{1,2} de [A-Za-zñÑ]+ de \d{4})\b"
+
+# Order matters: a credit note or a delivery guide usually mentions the invoice it refers to.
+_TITLES = [
+    (61, r"NOTA DE CR[EÉ]DITO"), (56, r"NOTA DE D[EÉ]BITO"), (52, r"GU[IÍ]A DE DESPACHO"), (46, r"FACTURA DE COMPRA"),
+    (43, r"LIQUIDACI[OÓ]N[ -]FACTURA"), (TIPO_FACTURA_EXENTA, r"FACTURA.*(?:NO AFECTA|EXENTA)"), (39, r"\bBOLETA"),
+    (TIPO_FACTURA_AFECTA, r"\bFACTURA|\bFACT\."),
+]
+
+
+def _single(values: list):
+    """The value if all matches agree; None when there is none or they contradict each other (a person decides)."""
+    found = set(values)
+    return found.pop() if len(found) == 1 else None
 
 
 class RegexExtractor:
-    name = "regex-v1"
+    """Reads labelled fields only. When a label is missing or two readings disagree, the field stays empty and the
+    validator sends the invoice to review: an empty field is visible, a wrong one is not."""
+
+    name = "regex-v2"
 
     def extract(self, text: str) -> Invoice:
-        up = text.upper()
+        lines = text.splitlines()
         inv = Invoice()
-
-        if "NO AFECTA" in up or "EXENTA" in up:
-            inv.tipo_dte = TIPO_FACTURA_EXENTA
-        elif "NOTA DE CREDITO" in up or "NOTA DE CRÉDITO" in up:
-            inv.tipo_dte = 61
-        elif "BOLETA" in up:
-            inv.tipo_dte = 39
-        elif "FACTURA" in up or re.search(r"\bFACT\.", up):
-            inv.tipo_dte = TIPO_FACTURA_AFECTA
-
-        if m := re.search(r"(?:N[°ºO]\.?|FOLIO\s*:?|FACT\.\s*ELEC\.)\s*:?\s*(\d{1,10})", text, re.I):
-            inv.folio = int(m.group(1))
+        title, inv.tipo_dte = self._title(lines)
+        inv.folio = self._folio(text, lines, title)
 
         ruts = find_ruts(text)
         inv.rut_emisor = ruts[0] if ruts else None
         inv.rut_receptor = ruts[1] if len(ruts) > 1 else None
 
-        if m := re.search(r"(?:Raz[oó]n social|Emisor)\s*:?\s*([^\n\r|]+?)(?:\s{2,}|\s*\||\s*R\.?U\.?T|\n|$)", text, re.I):
+        if m := re.search(r"(?:Raz[oó]n social|Emisor)[ \t]*:?[ \t]*([^\n\r|]+?)(?:\s{2,}|\s*\||\s*R\.?U\.?T|\n|$)", text, re.I):
             inv.razon_social_emisor = m.group(1).strip(" :-")
 
         inv.fecha_emision = self._date(text)
-
-        inv.monto_neto = self._amount(r"(?:Monto\s+Neto|Neto)\s*:?\s*" + _NUM, text)
-        inv.monto_exento = self._amount(r"Monto\s+Exento\s*:?\s*" + _NUM, text)
-        inv.iva = self._amount(r"I\.?V\.?A\.?\s*(?:\(?\s*19\s*%\s*\)?)?\s*:?\s*" + _NUM, text)
-        inv.monto_total = self._amount(r"(?:Monto\s+)?Total\s*:?\s*" + _NUM, text)
+        inv.monto_neto = self._amount(r"\b(?:Monto[ \t]+)?Neto", text)
+        inv.monto_exento = self._amount(r"\bMonto[ \t]+Exento", text)
+        inv.iva = self._amount(r"\bI\.?V\.?A\.?[ \t]*(?:\(?[ \t]*19[ \t]*%[ \t]*\)?)?", text)
+        inv.monto_total = self._amount(r"\b(?:Monto[ \t]+)?Total(?:[ \t]+a[ \t]+pagar)?", text)
         return inv
 
     @staticmethod
-    def _amount(pattern: str, text: str) -> int | None:
-        m = re.search(pattern, text, re.I)
-        return parse_clp(m.group(1)) if m else None
+    def _title(lines: list[str]) -> tuple[int | None, int | None]:
+        """(line number, document type) of the first line that names a document."""
+        for n, line in enumerate(lines):
+            for tipo, pattern in _TITLES:
+                if re.search(pattern, line, re.I):
+                    return n, tipo
+        return None, None
+
+    @staticmethod
+    def _folio(text: str, lines: list[str], title: int | None) -> int | None:
+        """Only next to the title or after the word FOLIO: a street or phone number is not a folio."""
+        found = re.findall(r"\bFOLIO[ \t]*(?:N[°ºO]\.?)?[ \t]*:?[ \t]*" + _NUM, text, re.I)
+        if title is not None:
+            found += re.findall(r"(?:\bN[°ºO]\.?|FACT\.[ \t]*ELEC\.)[ \t]*:?[ \t]*" + _NUM, lines[title], re.I)
+            for line in lines[title + 1:title + 3]:
+                found += re.findall(r"^[ \t]*N[°ºO]\.?[ \t]*:?[ \t]*" + _NUM, line, re.I)
+        return _single([int(f.replace(".", "")) for f in found])
+
+    @staticmethod
+    def _amount(label: str, text: str) -> int | None:
+        return _single([parse_clp(m) for m in re.findall(label + r"[ \t]*:?[ \t]*\$?[ \t]*" + _NUM, text, re.I)])
 
     @staticmethod
     def _date(text: str) -> str | None:
-        patterns = [
-            r"\b(\d{4}-\d{1,2}-\d{1,2})\b",
-            r"\b(\d{1,2}[-/]\d{1,2}[-/]\d{4})\b",
-            r"\b(\d{1,2} de [A-Za-zñÑ]+ de \d{4})\b",
-        ]
-        for p in patterns:
-            if m := re.search(p, text):
-                return parse_date(m.group(1))
-        return None
+        """The date labelled as issue date; without that label, only if the document has a single date."""
+        labelled = re.findall(r"\bEMISI[OÓ]N[ \t]*:?[ \t]*" + _DATE, text, re.I)
+        return _single([parse_date(d) for d in labelled or re.findall(r"\b" + _DATE, text, re.I)])
 
 
 # ---------------------------------------------------------------- strict JSON contract for LLM output
@@ -134,6 +153,15 @@ def build_prompt(text: str) -> str:
     return f"{PROMPT}\n\n<factura>\n{text}\n</factura>"
 
 
+def _reply(call: Callable[[], str]) -> Invoice:
+    """A provider that is down, or answers something else, sends the invoice to a person instead of stopping the batch."""
+    try:
+        content = call()
+    except (OSError, KeyError, IndexError, TypeError, ValueError) as e:
+        raise ExtractionError(f"the model did not answer: {type(e).__name__}") from e
+    return parse_llm_json(content)
+
+
 def _http_json(url: str, payload: dict, headers: dict | None = None, timeout: int = 120) -> dict:
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", **(headers or {})}
@@ -152,12 +180,11 @@ class OllamaExtractor:
         self._post = post
 
     def extract(self, text: str) -> Invoice:
-        data = self._post(
+        return _reply(lambda: self._post(
             f"{self.host}/api/chat",
             {"model": self.model, "stream": False, "format": "json", "options": {"temperature": 0},
              "messages": [{"role": "user", "content": build_prompt(text)}]},
-        )
-        return parse_llm_json(data["message"]["content"])
+        )["message"]["content"])
 
 
 class GeminiExtractor:
@@ -173,13 +200,12 @@ class GeminiExtractor:
         if not self.api_key:
             raise RuntimeError("GEMINI_API_KEY is not set")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
-        data = self._post(
+        return _reply(lambda: self._post(
             url,
             {"contents": [{"parts": [{"text": build_prompt(text)}]}],
              "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}},
             headers={"x-goog-api-key": self.api_key},
-        )
-        return parse_llm_json(data["candidates"][0]["content"]["parts"][0]["text"])
+        )["candidates"][0]["content"]["parts"][0]["text"])
 
 
 def make_extractor(name: str | None = None) -> Extractor:

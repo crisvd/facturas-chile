@@ -34,6 +34,8 @@ def validate(
     required = ["tipo_dte", "folio", "fecha_emision", "rut_emisor", "rut_receptor", "monto_total"]
     if inv.tipo_dte == TIPO_FACTURA_AFECTA:
         required += ["monto_neto", "iva"]
+    if inv.tipo_dte == TIPO_FACTURA_EXENTA and inv.monto_neto is None:
+        required.append("monto_exento")  # otherwise nothing in the document confirms the total
     for name in required:
         if getattr(inv, name) is None:
             add("MISSING_FIELD", "error", f"required field '{name}' was not extracted")

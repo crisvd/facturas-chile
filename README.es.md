@@ -13,6 +13,8 @@ Los equipos administrativos pierden horas leyendo facturas, validando RUTs y mon
 ## Resultados
 45 facturas sintéticas (3 formatos + exentas + 12 tipos de falla, incluidas notas de inyección dentro del documento). **0 falsas aprobaciones**, 100% de decisiones correctas. Son datos sintéticos y yo escribí tanto el generador como el extractor: sirven como compuerta de regresión, no prueban generalización a facturas escaneadas reales.
 
+**No siempre fallaba de forma segura.** Una revisión posterior mostró que la primera versión aprobaba facturas con un teléfono como folio, el vencimiento como fecha de emisión o una nota de débito leída como factura. Los 45 casos no lo mostraban. Ahora solo lee campos rotulados y deja vacío lo ambiguo (16 casos en `tests/hard_layouts.json`). Un modelo de IA aún puede devolver un folio creíble y equivocado: aquí nada lo detecta.
+
 ```bash
 python -m unittest discover -s tests -t .
 python -m facturas.evals

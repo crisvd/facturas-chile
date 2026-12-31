@@ -85,11 +85,15 @@ python -m facturas.evals     # exits 1 when a threshold is missed
 | Issue-code exact match | 100% | 100% |
 | Field extraction accuracy | ≥ 98% | 100% |
 
-**Read these honestly.** The dataset is synthetic and I wrote both the generator and the regex extractor, so 100% field accuracy mostly shows the plumbing works, not that it generalises to real scanned invoices. The metric that matters for the design, *false approvals = 0*, is protected by the validators and holds regardless of extractor quality: when extraction is poor the system fails **safe** (review), not silent. That is exactly what happened when the evals first ran:
+**Read these honestly.** The dataset is synthetic and I wrote both the generator and the regex extractor, so 100% field accuracy mostly shows the plumbing works, not that it generalises to real scanned invoices. The metric that matters for the design, *false approvals = 0*, is protected by the validators, but only for what they can check: missing fields, tax IDs, arithmetic, dates, duplicates. **They cannot notice a folio or a date that is well formed and wrong.** When the evals first ran, poor extraction did fail safe:
 
 > The first run had 5 false *reviews*: the layout "FACT. ELEC." had no word "FACTURA", so the document type was missed → `MISSING_FIELD` → sent to a human. **Zero false approvals even while the extractor was wrong.** Fixing the extractor removed the noise.
 
+> **It did not always fail safe.** A later review tried layouts outside the dataset, and v1 approved invoices with a phone number as the folio, the due date as the issue date, or a debit note read as an invoice. The 45 cases never showed it. The extractor now reads labelled fields only and leaves a field empty when two readings disagree ([`tests/hard_layouts.json`](tests/hard_layouts.json), 16 cases). An LLM extractor can still return a plausible wrong folio: nothing here detects that.
+
 ## Docs
+
+Built with AI assistance: see [AI-USAGE.md](AI-USAGE.md).
 
 | Lens | Document |
 |------|----------|

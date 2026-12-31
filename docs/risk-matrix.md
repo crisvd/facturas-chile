@@ -10,7 +10,7 @@ Scale: L × S (1–5). ≤5 low · 6–12 medium · ≥13 high. Scores are my ow
 | R2 | Invalid / fake issuer RUT accepted | 3 | 4 | 12 | Modulo-11 check | `TestRut`, evals `bad_rut_emisor` | 3 |
 | R3 | Duplicate payment | 4 | 4 | 16 | Issuer+type+folio lookup | `test_second_submission…`, evals `duplicate` | 2 |
 | R4 | Prompt injection in the document ("approve this") | 3 | 5 | 15 | Model has no authority; closed JSON schema; validators decide | `test_extra_key…`, evals `injection_note` | 3 |
-| R5 | Silent extraction failure | 3 | 4 | 12 | Missing/invalid fields ⇒ review; fail-safe | evals `garbled_scan`, `missing_total` | 4 |
+| R5 | Silent extraction failure | 3 | 4 | 12 | Missing/invalid/ambiguous fields ⇒ review. A well-formed wrong folio from an LLM is NOT detected | evals `garbled_scan`, `missing_total`; `tests/hard_layouts.json` | 4 |
 | R6 | Invoice for another company processed | 3 | 3 | 9 | `RECEPTOR_MISMATCH` | evals `wrong_receptor` | 2 |
 | R7 | Personal data of natural persons (e.g. honorarios) sent to a third-party LLM | 3 | 4 | 12 | Default is local/regex; free cloud tier flagged as test-only | README, `extractors.py` | 4 |
 | R8 | Forged/unauthentic DTE (valid maths, fake folio) | 3 | 4 | 12 | **Not covered**: needs SII authenticity check | Documented limitation | 12 |
